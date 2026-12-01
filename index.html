@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para mi Yami bonita 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#ffc8dd; --rosa-fuerte:#ff8fb8; --rosa-claro:#fff0f6; --blanco:#fffdfd;
+  --texto:#6b3a4e; --suave:#b57c93;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  font-family:'Fredoka','Trebuchet MS',sans-serif; color:var(--texto);
+  background:radial-gradient(circle at 15% 10%,#ffe3ef 0,transparent 40%),
+             radial-gradient(circle at 90% 85%,#ffd6e7 0,transparent 40%),var(--rosa-claro);
+  min-height:100vh; padding:24px 14px 60px;
+}
+header{max-width:720px;margin:0 auto 26px;text-align:center}
+.lazo{width:92px;height:auto;filter:drop-shadow(0 4px 6px rgba(255,120,170,.35))}
+h1{font-family:'Pacifico','Fredoka',cursive;font-weight:400;font-size:clamp(1.6rem,6vw,2.5rem);color:var(--rosa-fuerte);margin:8px 0 10px;line-height:1.3}
+.dedicatoria{font-size:clamp(1.05rem,3.6vw,1.3rem);font-weight:500;line-height:1.5}
+.frases{margin-top:12px;color:var(--suave);font-size:1rem;line-height:1.6}
+.hoy{display:inline-block;margin-top:14px;background:var(--blanco);padding:6px 16px;border-radius:99px;border:2px dashed var(--rosa);font-size:.95rem}
+
+.grid{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px}
+.dia{
+  aspect-ratio:1;border:2px solid var(--rosa);border-radius:22px;background:var(--blanco);
+  font-family:inherit;font-size:1.6rem;font-weight:600;color:var(--rosa-fuerte);
+  cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 0 var(--rosa);
+}
+.dia:hover{transform:translateY(-2px)}
+.dia:active{transform:translateY(3px);box-shadow:0 1px 0 var(--rosa)}
+.dia:focus-visible{outline:3px solid var(--rosa-fuerte);outline-offset:3px}
+.dia.hoy-dia{background:var(--rosa);color:#fff;border-color:var(--rosa-fuerte);box-shadow:0 4px 0 var(--rosa-fuerte)}
+.dia.hoy-dia::after{content:"🎀";position:absolute;top:-9px;right:-6px;font-size:1.1rem}
+.dia.bloqueado{background:#f7eaf0;color:#d9b9c6;border-color:#f0d9e3;box-shadow:0 4px 0 #f0d9e3}
+.dia.bloqueado::after{content:"♡";position:absolute;bottom:5px;right:9px;font-size:.8rem}
+.dia.leido::before{content:"♥";position:absolute;top:5px;left:9px;font-size:.75rem;color:var(--rosa-fuerte)}
+
+.fondo{position:fixed;inset:0;background:rgba(120,50,80,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.fondo.abierto{display:flex}
+.tarjeta{
+  background:var(--blanco);border:3px solid var(--rosa);border-radius:28px;
+  max-width:520px;width:100%;max-height:88vh;overflow-y:auto;padding:26px 24px 22px;
+  position:relative;animation:sube .25s ease-out;
+}
+@keyframes sube{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.tarjeta h2{font-family:'Pacifico','Fredoka',cursive;font-weight:400;color:var(--rosa-fuerte);font-size:1.5rem;text-align:center}
+.tarjeta .titulo{text-align:center;color:var(--suave);margin:2px 0 14px;font-size:.98rem}
+.carta p{line-height:1.75;font-size:1.05rem;margin-bottom:12px}
+.firma{text-align:right;font-family:'Pacifico',cursive;color:var(--rosa-fuerte);margin-top:8px}
+.cerrar{position:absolute;top:10px;right:12px;border:0;background:var(--rosa);color:#fff;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.media{margin:10px 0}
+.media img,.media video,.media iframe{width:100%;border-radius:18px;border:2px solid var(--rosa);display:block}
+.media iframe{aspect-ratio:16/9}
+.media audio{width:100%}
+.media figcaption{text-align:center;color:var(--suave);font-size:.9rem;margin-top:4px}
+
+.aviso{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--blanco);border:2px solid var(--rosa-fuerte);color:var(--texto);padding:12px 20px;border-radius:20px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:20;box-shadow:0 6px 18px rgba(255,120,170,.3)}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <!-- Lazo decorativo -->
+  <svg class="lazo" viewBox="0 0 120 80" aria-hidden="true">
+    <path d="M60 40 C35 5 5 10 8 40 C5 70 35 75 60 40Z" fill="#ff8fb8"/>
+    <path d="M60 40 C85 5 115 10 112 40 C115 70 85 75 60 40Z" fill="#ff8fb8"/>
+    <path d="M30 28 C22 34 22 46 30 52" stroke="#ffc8dd" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="60" cy="40" r="11" fill="#ff6fa3"/>
+  </svg>
+  <h1>Para mi Yami bonita, con todo el esfuerzo y corazón del mundo que te tengo</h1>
+  <p class="dedicatoria">Cada día de diciembre guarda algo mío para ti.</p>
+  <p class="frases">Nada de esto es perfecto, pero todo es de verdad.<br>Ojalá te saque una sonrisa cada día, aunque sea chiquita. ♡</p>
+  <div class="hoy" id="hoyTxt"></div>
+</header>
+
+<main class="grid" id="grid" aria-label="Calendario de diciembre"></main>
+
+<div class="fondo" id="fondo" role="dialog" aria-modal="true">
+  <div class="tarjeta" id="tarjeta"></div>
+</div>
+<div class="aviso" id="aviso"></div>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN
+   ============================================================ */
+const ANIO = 2026;               // Año del calendario
+const ZONA = 'America/El_Salvador'; // UTC-6, sin horario de verano
+// Para probar cómo se ve otro día, escribe una fecha: "2026-12-15". Déjalo en null para uso real.
+const FECHA_DE_PRUEBA = null;
+
+/* ============================================================
+   CARTAS Y MULTIMEDIA — edita aquí cada día
+   Cada día tiene: titulo, carta (párrafos separados por \n\n) y multimedia.
+   MULTIMEDIA (déjalo "" si no quieres nada):
+     img   : "fotos/dia1.jpg"  o un enlace a una imagen
+     video : "videos/dia1.mp4" o un enlace de YouTube (se reproduce dentro de la carta)
+     audio : "audios/dia1.mp3"
+     pie   : texto cortito debajo de la foto o video (opcional)
+   Pon tus archivos en una carpeta junto a este HTML.
+   ============================================================ */
+const DIAS = {
+1:{titulo:"Empezamos diciembre",img:"",video:"",audio:"",pie:"",carta:
+`Yami bonita, hoy abre diciembre y yo no podía empezarlo de otra forma que escribiéndote. Quise hacer algo con mis propias manos porque lo que siento por ti no cabe en un mensaje rápido.
+
+Todo el mes voy a dejarte una cartita por día. No son perfectas, pero salen de adentro, sin copiar nada de ningún lado. Quiero que cada vez que abras una casilla sepas que estuve pensando en ti.
+
+Gracias por existir en mi vida, por aguantarme los días malos y por quedarte conmigo en los buenos. Contigo hasta lo más normal se siente especial. Te quiero muchísimo, mi niña bonita.`},
+2:{titulo:"Tu sonrisa",img:"",video:"",audio:"",pie:"",carta:
+`Hoy quiero hablarte de tu sonrisa, porque creo que no te das cuenta de lo que provoca. Cuando te ríes, se me arregla el día entero, aunque venga cansado o con la cabeza llena de cosas.
+
+Hay veces que te miro de reojo solo para ver si estás sonriendo, y cuando sí, me quedo tonto con una sonrisa mía que no puedo disimular. Tú eres la culpable de eso.
+
+No sé en qué momento empezó a importarme tanto verte feliz, pero ahora es de lo que más me importa. Si en algún momento sientes que tu sonrisa se apaga, búscame, que yo me encargo de ayudarte a prenderla otra vez.`},
+3:{titulo:"Tu esfuerzo de todos los días",img:"",video:"",audio:"",pie:"",carta:
+`Yami, hay algo que admiro de ti y casi nunca te lo digo: lo mucho que te esfuerzas. Yo veo cuando te levantas cansada y aun así sigues, cuando te toca más de lo que debería y no te rindes.
+
+Quizá a veces sientes que nadie lo nota. Yo sí lo noto, mi amor. Cada cosa que haces con tanto empeño me llena de orgullo, aunque sea chiquita.
+
+Quiero que sepas que no tienes que ser fuerte todo el tiempo. Puedes descansar, puedes quejarte conmigo, puedes llorar si hace falta. Estoy aquí para sostenerte igual que tú me sostienes a mí sin darte cuenta.`},
+4:{titulo:"Lo que más me gusta de ti",img:"",video:"",audio:"",pie:"",carta:
+`Si me preguntaran qué es lo que más me gusta de ti, no sabría responder, porque son demasiadas cosas pequeñas juntas. Tu forma de hablar cuando te emocionas, cómo te enojas poquito y se te pasa rápido, tu manera de cuidar a los demás.
+
+Me encanta que seas tan tú, sin disfraces. Eso me da una paz enorme, porque a tu lado no tengo que fingir nada.
+
+Y también me gusta cómo me haces sentir a mí: capaz, querido, acompañado. Nadie me había hecho sentir tan en casa. Gracias por ser como eres, Yami, no cambies nunca eso.`},
+5:{titulo:"Gracias",img:"",video:"",audio:"",pie:"",carta:
+`Hoy solo quiero darte las gracias, así tal cual. Gracias por tu paciencia cuando me pongo terco, por escucharme aunque a veces hable de más, por creer en mí cuando yo mismo dudo.
+
+Gracias por cada mensaje, por cada detallito, por cada vez que te acordaste de algo que a mí se me había pasado. Esas cosas no se notan de golpe, pero se acumulan y hacen que uno se sienta querido de verdad.
+
+Yo quisiera devolverte aunque sea una parte de todo lo que me das. Mientras tanto, te prometo que voy a seguir intentándolo cada día, con ganas y con cariño.`},
+6:{titulo:"Un día cualquiera contigo",img:"",video:"",audio:"",pie:"",carta:
+`Me pongo a pensar que lo que más extraño de ti no son los grandes momentos, sino los días cualquiera: platicar de tonterías, reírnos de cosas que nadie más entendería, quedarnos callados un rato sin que sea incómodo.
+
+Esos ratos aparentemente simples son para mí lo más valioso que tengo. Porque ahí es donde de verdad se siente el amor, en lo de todos los días.
+
+Ojalá tengamos miles de días cualquiera juntos. Con un café, con lluvia, con sueño, con hambre, me da igual. Mientras estés tú, yo ya estoy contento, mi Yami hermosa.`},
+7:{titulo:"Mis sueños contigo",img:"",video:"",audio:"",pie:"",carta:
+`A veces me quedo imaginando cómo será nuestro futuro, y la verdad me emociono solo de pensarlo. Me veo contigo en una casita tranquila, haciendo planes, cocinando algo medio quemado y riéndonos igual.
+
+No necesito cosas enormes. Quiero estabilidad, quiero trabajar duro por los dos y que nunca nos falte lo importante: cariño, respeto y ganas de estar juntos.
+
+Sueño con viajar contigo, con conocer lugares nuevos agarrados de la mano, con tomarnos mil fotos feas que después nos den risa. Todo eso lo quiero contigo, Yami, y con nadie más.`},
+8:{titulo:"Perdón por lo que no digo",img:"",video:"",audio:"",pie:"",carta:
+`Mi niña, quiero pedirte perdón por todas las veces que no supe decir lo que sentía. A veces me quedo callado cuando debería abrazarte, o me preocupo tanto por lo que hago mal que se me olvida decirte lo que hago bien: quererte.
+
+No soy perfecto y lo sé. Pero estoy aprendiendo contigo a ser mejor, más atento y más sincero.
+
+Si alguna vez te hice sentir menos de lo que mereces, fue sin querer, y quiero arreglarlo siempre. Tú mereces cariño del bueno, del que se nota, y yo quiero dártelo todos los días de mi vida.`},
+9:{titulo:"Cuando estás lejos",img:"",video:"",audio:"",pie:"",carta:
+`Hay días en que la distancia o el tiempo me pesan, y me acuerdo de ti más de lo normal. Me descubro mirando el celular esperando tu mensaje y cuando llega, se me alegra todo por dentro.
+
+Aunque no estemos juntos en ese momento, te llevo conmigo a todos lados. En lo que hago, en lo que pienso, en lo que sueño.
+
+Quiero que sepas que, estés donde estés, mi cariño te alcanza. Si algún día te sientes sola, acuérdate de que hay alguien que te piensa mucho y que no se va a ir a ningún lado. Yo te espero siempre, Yami.`},
+10:{titulo:"Tu forma de cuidar",img:"",video:"",audio:"",pie:"",carta:
+`Te quiero contar algo que me pasa: cuando me preguntas si ya comí, si dormí bien o si llegué con cuidado, se me calienta el corazón. Parecen preguntas pequeñas, pero son tu manera de decirme que te importo.
+
+No todo el mundo cuida así, con tanta ternura y sin pedir nada a cambio. Tú lo haces tan natural que a veces ni te das cuenta.
+
+Yo quiero cuidarte igual. Quiero ser quien te pregunte cómo te fue, quien te escuche cuando todo salió mal y quien celebre contigo hasta lo más chiquito. Eres lo más lindo que me ha pasado, de verdad.`},
+11:{titulo:"Si pudiera pedir un deseo",img:"",video:"",audio:"",pie:"",carta:
+`Si pudiera pedir un deseo ahorita mismo, no pediría dinero ni cosas. Pediría que tú siempre estuvieras bien: con salud, tranquila, con tus metas cumpliéndose una por una.
+
+Pediría que nunca te falte alguien que te abrace cuando lo necesites, y ojalá ese alguien sea yo por muchísimos años.
+
+Pediría también que todo lo que sueñas te llegue, porque te lo mereces más que nadie. Trabajas, luchas, no te quejas casi nunca. El universo te debe cosas bonitas, y yo voy a ayudar a que lleguen, aunque sea con mi apoyo y mis ganas, mi Yami bonita.`},
+12:{titulo:"Nuestra historia",img:"",video:"",audio:"",pie:"",carta:
+`A veces me acuerdo de cómo empezó todo entre nosotros y me da ternura. Éramos dos personas que apenas empezaban a conocerse, con nervios, con timidez, sin saber que íbamos a terminar queriéndonos así.
+
+Si pudiera volver a ese momento, lo viviría igualito. Con los nervios y todo, porque valió la pena cada segundo.
+
+Lo bonito es que nuestra historia todavía se está escribiendo. Quedan muchísimas páginas por llenar de risas, de abrazos y de aprendizajes. Y yo quiero escribirlas contigo, con mi letra torcida y mi corazón entero, Yami.`},
+13:{titulo:"Para los días difíciles",img:"",video:"",audio:"",pie:"",carta:
+`Mi amor, sé que hay días en que todo pesa más. Que te sientes cansada, desanimada o con ganas de que el día se acabe ya. Si hoy es uno de esos, quiero que leas esto despacito.
+
+No estás sola. Lo que sientes es válido y no tienes que explicarlo todo. A veces basta con respirar hondo y recordar que mañana será otro día.
+
+Y si necesitas hablar, aquí estoy. Si necesitas silencio, también. Y si lo que necesitas es que alguien te diga que lo estás haciendo bien, te lo digo yo: lo estás haciendo increíble, y estoy muy orgulloso de ti.`},
+14:{titulo:"Tus manos, tu voz",img:"",video:"",audio:"",pie:"",carta:
+`Hoy me puse a pensar en cosas pequeñas tuyas que me encantan. Tu voz cuando me hablas bajito, tus manos cuando se encuentran con las mías, la manera en que dices mi nombre.
+
+Son detalles que a lo mejor tú ni notas, pero yo los guardo todos. Los guardo como quien guarda cosas de mucho valor.
+
+Cuando estoy en un mal momento, cierro los ojos y me acuerdo de eso. Y de inmediato se me calma todo. Tienes un efecto en mí que no sé explicar, Yami bonita, pero que agradezco cada día. Contigo me siento tranquilo de verdad.`},
+15:{titulo:"A la mitad del mes",img:"",video:"",audio:"",pie:"",carta:
+`Ya vamos por la mitad de diciembre y no quiero que se acabe. Me gusta escribirte, me gusta imaginar tu cara cuando abres cada casilla y me gusta saber que, por un ratito, estás leyendo cosas mías.
+
+Este mes también quiero que sea de descanso para ti. Que te tomes un tiempo para ti misma, que comas rico, que duermas bien y que te mimes un poquito.
+
+Te lo mereces todo el año, pero especialmente ahorita. Sé que el cierre de año cansa a todos, y tú has dado mucho. Ten paciencia contigo, cuídate y recuerda que yo voy a estar aquí, aplaudiéndote siempre.`},
+16:{titulo:"Lo que aprendí de ti",img:"",video:"",audio:"",pie:"",carta:
+`Contigo he aprendido cosas que no sabía que me faltaban. He aprendido a ser más paciente, a escuchar mejor y a decir lo que siento aunque me dé vergüenza.
+
+También aprendí que querer a alguien no es solo emoción, sino constancia: estar, volver, intentarlo otra vez. Y eso lo veo en ti todos los días.
+
+Gracias por enseñarme sin darte cuenta. Eres de esas personas que dejan huella solo con ser como son. Yo ya no soy el mismo desde que te conocí, y la verdad, me gusta mucho más esta versión mía, la que te quiere a ti.`},
+17:{titulo:"Tus ojitos",img:"",video:"",audio:"",pie:"",carta:
+`Hoy te escribo sobre tus ojos. Hay algo en tu mirada que me desarma por completo. Me miras y siento que me lees el alma, que ya sabes lo que pienso antes de que lo diga.
+
+Cuando me miras con cariño, el mundo se me queda chiquito y solo existes tú. Cuando estás cansada, quisiera poder abrazarte con la mirada.
+
+Me encanta cómo brillan cuando te emocionas por algo, cuando cuentas lo que te gusta o cuando te ríes de verdad. Ojalá nunca pierdan ese brillo, mi Yami hermosa, y ojalá yo siga siendo parte de lo que los hace brillar.`},
+18:{titulo:"Pequeñas promesas",img:"",video:"",audio:"",pie:"",carta:
+`Quiero hacerte unas promesas, de esas sencillas pero sinceras. Te prometo no soltarte la mano cuando las cosas se pongan difíciles. Te prometo hablar las cosas en vez de callármelas.
+
+Te prometo celebrarte siempre, creer en tus sueños y recordarte lo valiosa que eres cuando tú se te olvide.
+
+Te prometo también seguir esforzándome por ser mejor para ti, no porque me lo exijas, sino porque lo mereces. No prometo ser perfecto, prometo ser sincero. Y prometo que mi corazón va a seguir con tu nombre puesto, Yami bonita, por todo el tiempo que me dejes quedarme.`},
+19:{titulo:"Tu lado tierno",img:"",video:"",audio:"",pie:"",carta:
+`Me encanta tu lado tierno, ese que sale cuando te emocionas por algo bonito o cuando algo te hace ilusión como a una niña. Esa parte tuya es de lo más lindo que tienes.
+
+En un mundo que a veces es tan duro, tú conservas esa dulzura. Y eso es de admirar, porque no es fácil.
+
+Quiero ser el lugar donde siempre puedas ser así, sin miedo a que te juzguen. Con tus moños, tus cosas rosaditas, tus risas y tus mimos. Todo eso me enamora más, Yami. Nunca dejes de ser tú, de verdad, porque tú eres perfecta así tal cual.`},
+20:{titulo:"Contigo todo es mejor",img:"",video:"",audio:"",pie:"",carta:
+`Algo que he notado es que contigo todo mejora. La comida sabe mejor, las canciones se escuchan distinto, hasta un día aburrido se vuelve bonito si estás cerca o si me escribes.
+
+No sé cómo lo haces, pero le das color a lo común. Y eso es un regalo enorme.
+
+Te lo agradezco porque antes yo veía las cosas más grises. Ahora todo tiene sentido porque hay alguien a quien quiero contarle cómo me fue. Y ese alguien eres tú. Qué suerte tengo, mi niña, qué suerte tan grande de haberte encontrado en mi camino.`},
+21:{titulo:"Lo que quiero para ti",img:"",video:"",audio:"",pie:"",carta:
+`Quiero para ti todo lo bueno, Yami. Que termines lo que te propongas, que te llegue el trabajo, el estudio o el proyecto que sueñas, y que cada esfuerzo tuyo se convierta en algo hermoso.
+
+Quiero que tengas salud, paz en tu casa y gente linda a tu alrededor. Y si me toca ser una de esas personas, soy el hombre más afortunado.
+
+Mereces una vida tranquila y feliz. Yo voy a trabajar con ganas para aportar a eso, no solo con palabras sino con hechos. Porque amar también es construir, y yo quiero construir contigo, ladrillo por ladrillo, un futuro que nos haga sentir orgullosos.`},
+22:{titulo:"Noche de diciembre",img:"",video:"",audio:"",pie:"",carta:
+`Ya casi es Navidad y se siente en el aire. Me gusta imaginar nuestras noches de diciembre: luces, algo rico para cenar, la familia cerca y tú a mi lado sonriendo.
+
+Diciembre siempre me pone sentimental, pero este año es distinto porque te tengo a ti. Ya no es solo una fecha, es una época para agradecer.
+
+Agradezco que hayas llegado a mi vida justo como llegaste, sin avisar, haciendo todo más bonito. Esta Navidad quiero llenarte de cariño, de detalles y de abrazos largos. Gracias por ser mi regalo más grande de este año y de los que vienen, Yami bonita.`},
+23:{titulo:"Casi Nochebuena",img:"",video:"",audio:"",pie:"",carta:
+`Mañana es Nochebuena y hoy quiero decirte algo importante: me haces mucha falta cuando no estás. Aunque nos veamos o nos hablemos, siempre quisiera más tiempo contigo.
+
+En estas fechas uno piensa en quién quiere tener cerca, y mi respuesta siempre eres tú. Sin dudarlo ni un segundo.
+
+Quiero que esta Navidad la sientas especial, que sepas que alguien en el mundo te adora y te desea lo mejor del mundo. Que cenes rico, que te abracen mucho y que tengas la paz que mereces. Yo, desde donde esté, voy a estar pensando en ti con todo el cariño del mundo, mi amor.`},
+24:{titulo:"Nochebuena",img:"",video:"",audio:"",pie:"",carta:
+`Feliz Nochebuena, mi Yami bonita. Esta noche es de familia, de gratitud y de amor, y yo la quiero empezar agradeciéndole a la vida por ti.
+
+Si hoy te sientes cansada o te falta alguien, quiero que sientas mi abrazo desde donde estés. Eres tan importante para mí que cada celebración se siente incompleta sin ti.
+
+Que esta noche brinde todo lo lindo que mereces: risas, comida rica, paz en el corazón y mucho amor. Ojalá algún día cada Nochebuena la pasemos juntos, con nuestra propia mesita y nuestras propias tradiciones. Te quiero muchísimo, hoy y siempre. Feliz Navidad adelantada, mi vida.`},
+25:{titulo:"Feliz Navidad",img:"",video:"",audio:"",pie:"",carta:
+`Feliz Navidad, mi niña bonita. Hoy el mundo celebra, pero yo celebro además que tú existes. De todos los regalos que he recibido, tú eres el que más cuido y el que más agradezco.
+
+Espero que hoy hayas recibido muchísimo cariño y que te sientas querida por todos, pero sobre todo por mí.
+
+No tengo palabras suficientes para agradecerte lo que haces por mí. Solo puedo prometerte que voy a seguir queriéndote con todo el empeño del mundo. Que Dios te bendiga hoy y siempre, que te cuide y te llene de salud, de paz y de alegría. Eres mi mejor Navidad, Yami. Te amo.`},
+26:{titulo:"Después de la fiesta",img:"",video:"",audio:"",pie:"",carta:
+`Ya pasó la Navidad y a veces uno queda con un poquito de cansancio y de nostalgia. Si te sientes así hoy, es normal. A mí también me pasa.
+
+Pero hay algo que no se acaba con las fiestas: lo que siento por ti. Eso no tiene fecha, ni temporada, ni final.
+
+Quiero que hoy descanses, que te quedes en pijama si quieres, que veas lo que te guste y que comas lo que se te antoje. Te mereces un día suave. Y si me necesitas para hacerte compañía, aunque sea a distancia, avísame y ahí estaré. Siempre listo para ti, mi Yami linda.`},
+27:{titulo:"Lo que me da miedo",img:"",video:"",audio:"",pie:"",carta:
+`Hoy quiero ser sincero contigo. A veces me da miedo no ser suficiente para ti, no saber hacerlo bien o fallarte en algo importante. Te lo cuento porque contigo quiero ser transparente.
+
+Pero luego recuerdo que me quieres tal como soy y me tranquilizo. Y me motivo todavía más a esforzarme por ti.
+
+Quiero que sepas que, aunque me equivoque, mi intención siempre será cuidarte. Y si algún día fallo, quiero que me lo digas con confianza para corregirlo. Tú me das valor para ser mejor persona, Yami, y por eso te amo tanto. Gracias por tu paciencia conmigo.`},
+28:{titulo:"Un abrazo largo",img:"",video:"",audio:"",pie:"",carta:
+`Hoy no quiero decirte nada complicado. Solo quiero darte un abrazo largo, de esos que no se miden en segundos, de los que se sienten en el pecho y se quedan guardados.
+
+Imagina que estoy ahí, que te rodeo con los brazos y que te susurro al oído que todo está bien, que estoy contigo.
+
+Si hoy tuviste un día pesado, deja que ese abrazo te sostenga. Si tuviste un día bonito, deja que lo celebre contigo. Sea como sea, soy tuyo. Y cuando de verdad nos veamos, te voy a dar uno de verdad, de esos que te levantan del suelo. Te quiero mucho, mi Yami preciosa.`},
+29:{titulo:"Lo que se viene",img:"",video:"",audio:"",pie:"",carta:
+`Se acerca un año nuevo y yo solo pienso en que quiero vivirlo contigo. No sé qué traerá, pero con tal de que vayas a mi lado, lo recibo con los brazos abiertos.
+
+Quiero que el próximo año sea de logros para los dos. Que cumplamos metas, que aprendamos cosas nuevas y que crezcamos juntos.
+
+Ojalá tengamos más salidas, más risas, más fotos y más recuerdos bonitos. Y que cuando miremos atrás, sintamos que cada día valió la pena. Yo voy a poner todo de mi parte, Yami, con esfuerzo y con el corazón. Porque tú eres lo que más quiero cuidar en este mundo.`},
+30:{titulo:"Cerrando el año",img:"",video:"",audio:"",pie:"",carta:
+`Mañana termina el año y quiero agradecerte por cada momento que me regalaste en él. Los buenos, los difíciles, los de risa y los de aprendizaje, todos contigo valieron la pena.
+
+Si pudiera resumir mi año en una sola palabra, sería tu nombre. Porque contigo todo cambió para bien.
+
+Cierro este año con el corazón lleno y con mucha gratitud por tenerte. Te pido perdón por lo que haya hecho mal y te agradezco por perdonarme siempre. Quiero empezar el nuevo año todavía más cerca de ti, más enamorado y más agradecido que nunca, mi Yami bonita.`},
+31:{titulo:"Fin de año, mi amor",img:"",video:"",audio:"",pie:"",carta:
+`Llegamos al último día, Yami. Gracias por abrir cada casilla, por leerme con paciencia y por dejarme acompañarte todo este mes. Escribirte cada carta fue de lo más bonito que hice este año.
+
+Mi deseo para el año que empieza es sencillo: que seas muy feliz, que tengas salud y que nunca dejes de sonreír. Y que yo esté ahí para verlo.
+
+Te quiero con todo el esfuerzo y el corazón del mundo, tal como dice arriba. No es una frase bonita, es lo que realmente soy cuando pienso en ti. Feliz Año Nuevo, mi niña hermosa. Contigo quiero todos los años que vengan. Te amo muchísimo.`}
+};
+
+/* ============================================================
+   LÓGICA (no necesitas tocar nada de aquí hacia abajo)
+   ============================================================ */
+function hoyEnElSalvador(){
+  if(FECHA_DE_PRUEBA){const[a,m,d]=FECHA_DE_PRUEBA.split('-').map(Number);return{a,m,d};}
+  const p=new Intl.DateTimeFormat('en-CA',{timeZone:ZONA,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const g=t=>+p.find(x=>x.type===t).value;
+  return{a:g('year'),m:g('month'),d:g('day')};
+}
+function diaPermitido(){ // último día que se puede abrir (0 = ninguno, 31 = todos)
+  const{a,m,d}=hoyEnElSalvador();
+  if(a>ANIO)return 31;
+  if(a<ANIO||m<12)return 0;
+  return Math.min(d,31);
+}
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const $=id=>document.getElementById(id);
+const leidos=(()=>{try{return JSON.parse(localStorage.getItem('yamiLeidos')||'[]')}catch(e){return[]}})();
+
+const limite=diaPermitido();
+const h=hoyEnElSalvador();
+$('hoyTxt').textContent=`Hoy en El Salvador: ${h.d} de ${MESES[h.m-1]} ${h.a} ♡`;
+
+for(let n=1;n<=31;n++){
+  const b=document.createElement('button');
+  b.className='dia'; b.textContent=n; b.setAttribute('aria-label','Día '+n+' de diciembre');
+  if(n>limite)b.classList.add('bloqueado');
+  if(n===limite&&h.m===12&&h.a===ANIO)b.classList.add('hoy-dia');
+  if(leidos.includes(n))b.classList.add('leido');
+  b.onclick=()=>abrir(n,b);
+  $('grid').appendChild(b);
+}
+
+function aviso(t){const a=$('aviso');a.textContent=t;a.classList.add('ver');clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.classList.remove('ver'),3200);}
+
+function abrir(n,btn){
+  if(n>diaPermitido()){
+    aviso(`Todavía no llega el ${n} de diciembre, Yami bonita 🎀 Espérate un poquito, que esta sorpresa te está esperando.`);
+    return;
+  }
+  const d=DIAS[n];
+  const parrafos=d.carta.split('\n\n').map(p=>`<p>${p}</p>`).join('');
+  $('tarjeta').innerHTML=`
+    <button class="cerrar" aria-label="Cerrar" onclick="cerrar()">✕</button>
+    <h2>${n} de diciembre</h2>
+    <div class="titulo">${d.titulo}</div>
+    <!-- ======= MULTIMEDIA DEL DÍA (se llena arriba, en DIAS) ======= -->
+    ${media(d)}
+    <div class="carta">${parrafos}<div class="firma">Con todo mi amor, tuyo ♡</div></div>`;
+  $('fondo').classList.add('abierto');
+  if(!leidos.includes(n)){leidos.push(n);try{localStorage.setItem('yamiLeidos',JSON.stringify(leidos))}catch(e){}}
+  btn.classList.add('leido');
+}
+function media(d){
+  let o='';
+  if(d.img)o+=`<figure class="media"><img src="${d.img}" alt="Foto del día" loading="lazy">${d.pie?`<figcaption>${d.pie}</figcaption>`:''}</figure>`;
+  if(d.video){
+    const yt=d.video.match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+    o+=`<figure class="media">${yt?`<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`:`<video src="${d.video}" controls playsinline></video>`}</figure>`;
+  }
+  if(d.audio)o+=`<div class="media"><audio src="${d.audio}" controls></audio></div>`;
+  return o;
+}
+function cerrar(){
+  $('fondo').classList.remove('abierto');
+  document.querySelectorAll('#tarjeta audio,#tarjeta video').forEach(m=>m.pause());
+  $('tarjeta').innerHTML=''; // detiene también los videos de YouTube
+}
+$('fondo').addEventListener('click',e=>{if(e.target.id==='fondo')cerrar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+</script>
+</body>
+</html>
